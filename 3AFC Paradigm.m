@@ -1,16 +1,11 @@
-% % % % % % % % % % % % %
-% % WEEK 4 - HOMEWORK % %
-% % % % % % % % % % % % %
-
-%% your information
-
-name = "zhaolin Yang";
-student_id = 261141395;
+% % % % % % % % % % % % % % % % %
+% % 3AFC Contrast Oddity Task % %
+% % % % % % % % % % % % % % % % %
 
 %% PART 1: Stimulus and Corresponding Contrasts Setting (3AFC)
-n_reps = 2; % Number of repetition of trials
-baseline = 0.5; % the brightness of baseline 
-rf_contrast = 0.2; % The contrast of reference stimulus (20%) which is fixed and identical for 2 refernce stimulus across later task
+n_reps = 2; % Number of repetition of trials; modifiable parameter and it directly determins the number of trials
+baseline = 0.5; % the brightness of baseline; modifiable parameter and it determines the brightness of backgrounfd
+rf_contrast = 0.2; % The contrast of reference stimulus (20%) which is fixed and identical for 2 refernce stimulus across later task; modifiable parameter
 
 bg_tone = repmat(baseline, 1, 3); % Setting background color
 rf_tone = bg_tone + bg_tone * rf_contrast; 
