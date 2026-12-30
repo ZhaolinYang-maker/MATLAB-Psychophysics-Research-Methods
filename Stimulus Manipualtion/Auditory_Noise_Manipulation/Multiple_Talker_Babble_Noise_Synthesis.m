@@ -1,13 +1,10 @@
 
-%% AUTOMATIC 8-TALKER BABBLE GENERATOR
+%% AUTOMATIC N-TALKER BABBLE GENERATOR
 
 clear; clc;
 rng(42);  % Reproducibility
 
-%% 1. PARAMETERS
-
-inputFolder = '/Users/zhaolinyang/Desktop/Babble Noise Raw Material';
-outputFile = '/Users/zhaolinyang/Desktop/Noise(multiple_talker)/8_talker_babble.wav';
+%% 1. PARAMETERS INITIALIZATION
 
 Fs = 44100;           % Common sampling rate
 durationSec = [];     % [] = shortest recording
@@ -16,20 +13,60 @@ durationSec = [];     % [] = shortest recording
 outputRMS = 0.10;     % Desired overall babble RMS
 crossfadeMs = 20;     % Crossfade for repeated recordings
 
-%% Find all FLAC and WAV recordings in subfolders
+%% 2. FILE PATH INITIALIZATION
+
+scriptFolder = fileparts(mfilename('fullpath'));
+% Directory in which the MATLAB script is located
+
+inputFolder = fullfile(scriptFolder, 'Raw_Auditory_Tracks');
+% Users should create a folder named 'Raw_Auditory_Tracks'
+% containing the auditory tracks for babble noise synthesis.
+% Each track should represent an independent talker.
+
+outputFolder = fullfile(scriptFolder, 'Synthesized_Babble_Noise');
+
+if ~isfolder(outputFolder)
+    mkdir(outputFolder);
+end
+
+% MATLAB automatically creates the output folder
+% if it does not already exist.
+
+%% 3. AUTOMATIC FILE DETECTION
+% MATLAB automatically detects all FLAC and WAV recordings
+% in the input folder and its subfolders.
+% The number of detected recordings determines the number
+% of talkers in the subsequent babble noise synthesis.
+
+% Find all FLAC and WAV recordings in subfolders
 
 filesFLAC = dir(fullfile(inputFolder, '**', '*.flac'));
 filesWAV  = dir(fullfile(inputFolder, '**', '*.wav'));
 
 files = [filesFLAC; filesWAV];
 
-assert(numel(files) == 6, ...
-    'Exactly 8 audio files are required.');
+% Automatically determine the number of talkers
 
-fprintf('Found %d talker recordings.\n', numel(files));
-%% 
+nTalkers = numel(files);
+% Number of auditory tracks = number of talkers
+% Assumption: each recording represents a distinct independent talker.
 
-for k = 1:8
+assert(nTalkers >= 2, ...
+    'At least two audio recordings are required.');
+
+fprintf('Found %d talker recordings.\n', nTalkers);
+
+% Automatically generate the output filename
+
+outputFile = fullfile(outputFolder, ...
+    sprintf('%d_talker_babble.wav', nTalkers));
+
+%% 4. AUDITORY TRACK PREPROCESSING
+
+talkers = cell(1, nTalkers);
+lengths = zeros(1, nTalkers);
+
+for k = 1:nTalkers
 
     path = fullfile(files(k).folder, files(k).name);
 
@@ -91,7 +128,7 @@ fprintf('\nOutput duration: %.2f seconds\n', N/Fs);
 
 babble = zeros(N,1);
 
-for k = 1:8
+for k = 1:nTalkers
 
     x = talkers{k};
 
@@ -117,7 +154,7 @@ for k = 1:8
     x = x / xRMS;
 
     % Sum eight independent voices
-    babble = babble + x / sqrt(8);
+    babble = babble + x / sqrt(nTalkers);
 
 end
 
