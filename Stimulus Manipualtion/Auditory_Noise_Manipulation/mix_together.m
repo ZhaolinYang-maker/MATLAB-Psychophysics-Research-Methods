@@ -16,9 +16,10 @@ RMS = @(z) sqrt(mean(z(:).^2));
 % (Here, 'x' represents the raw audio waveform data of a specific track）
 % Simply, the RMS(x) receive inputs as specific auditory track
 % It returns a mathematical index quantifying the average acoustic energy of the auditory track 
-% 定义一个函数 RMS(x) 输入x(raw waveform data) 函数会给你返回一个数字指标来代表这个音频文件的 raw acoustic energy
-% 之后 normalization/standardization 要求一个固定的 acoustic energy
-% 除掉这个 raw acoustic energy 后得到 normalization 转换系数 
+% Defining a function RMS(x) returing a indicator meaning this specific audio file's raw acoustic energy
+% Normalization/standardization target requires a fixed acoustic energy 
+% Then, having target acoustic energy and  audio file original acoustic energy, a factor can be computed
+% to adjust acoustic energy of the audio file to target acoustic energy
 
 %% 1. Read files
 [x,fs] = audioread(signal_file); % [x, fs] where x is the waveform data, fs means sampling rate of the auditory information track
@@ -48,10 +49,9 @@ n = n(start:start+size(x,1)-1,:);
 
 %% 5. Normalization Processing  
 target_normalized_RMS = 0.01; % Target normalized RMS for noise and auditory target track
-% target_normalized_RMS means normalization processing for equalization:
+% target normalized RMS means normalization processing for equalization:
 % Equalizing the RMS of the auditory information and background noise 
-% TO this target_normalized_RMS value.
-% (target_normalized_RMS 就是我们想要归一化的目标结果RMS值)
+% TO this target normalized RMS value
 
 % (1) Normalization Processing of Auditory Signal to Target RMS
 x = x / RMS(x) * target_normalized_RMS; % Acoustic energy normalization
