@@ -237,3 +237,16 @@ $$
 However, this experimental structure is not a necessary component of SNR manipulation itself. Users may modify the corresponding experimental parameters and processing structure according to their own research purposes while retaining the original SNR manipulation function.
 
 Together with `Multiple_Talker_Babble_Noise_Synthesis.m`, these two MATLAB files constitute an integrated and reusable framework for noise-based auditory stimulus manipulation.
+
+
+Alm, M., & Behne, D. (2015). Do gender differences in audio-visual benefit and visual influence in audio-visual speech perception emerge with age? Frontiers in Psychology, 6, Article 1014. https://doi.org/10.3389/fpsyg.2015.01014
+
+Brown, V. A., Van Engen, K. J., & Peelle, J. E. (2021). Face mask type affects audiovisual speech intelligibility and subjective listening effort in young and older adults. Cognitive Research: Principles and Implications, 6(1), Article 49. https://doi.org/10.1186/s41235-021-00314-0
+
+Brungart, D. S. (2001). Informational and energetic masking effects in the perception of two simultaneous talkers. The Journal of the Acoustical Society of America, 109(3), 1101–1109. https://doi.org/10.1121/1.1345696
+
+K, A., Prasad, S., & Chakrabarty, M. (2023). Trait anxiety modulates the detection sensitivity of negative affect in speech: An online pilot study. Frontiers in Behavioral Neuroscience, 17, Article 1240043. https://doi.org/10.3389/fnbeh.2023.1240043
+
+Panayotov, V., Chen, G., Povey, D., & Khudanpur, S. (2015). LibriSpeech: An ASR corpus based on public domain audio books. In 2015 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 5206–5210). IEEE. https://doi.org/10.1109/ICASSP.2015.7178964
+
+Shojaei, E., Ashayeri, H., Jafari, Z., Zarrin Dast, M. R., & Kamali, K. (2016). Effect of signal to noise ratio on the speech perception ability of older adults. Medical Journal of the Islamic Republic of Iran, 30, Article 342. https://pmc.ncbi.nlm.nih.gov/articles/PMC4898833/
