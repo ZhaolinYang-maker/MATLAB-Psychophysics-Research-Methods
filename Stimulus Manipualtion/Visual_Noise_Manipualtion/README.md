@@ -26,7 +26,7 @@ Here, high spatial frequency information refers to relatively fine visual detail
 
 Depending on the degree of Gaussian blur applied, different amounts of fine visual information may become less accessible to the observer, potentially resulting in corresponding changes in perceptual performance.
 
-Previous research has employed different spatial frequency cutoff levels, expressed in cycles per face-width (CPF), to investigate how the degradation of visual information influences audiovisual speech and emotion perception (Yoshihara et al., 2026).
+Previous research has employed different spatial frequency cutoff levels, expressed in cycles per face-width (CPF), to investigate how the degradation of visual information influences audiovisual speech and emotion perception (Hirst et al. 2018, Stacey et al. Munhall et al. 2004, Yoshihara et al., 2026).
 
 However, before the actual application of Gaussian blur, another methodological question should be considered: What if the original facial sizes differ across actors?
 
@@ -198,6 +198,10 @@ Therefore, here, the manipulation of Gaussian blur should be understood as an ex
 Depending on the research purpose, subsequent visual-only piloting may be conducted to examine whether the assigned CPF levels introduce sufficient and systematic variation in perceptual performance.
 
 ## REFERENCES
+
+Hirst, R. J., Stacey, J. E., Cragg, L., Stacey, P. C., & Allen, H. A. (2018). The threshold for the McGurk effect in audio-visual noise decreases with development. Scientific Reports, 8, Article 12372. https://doi.org/10.1038/s41598-018-30798-8
+
+Stacey, J. E., Howard, C. J., Mitra, S., & Stacey, P. C. (2020). Audio-visual integration in noise: Influence of auditory and visual stimulus degradation on eye movements and perception of the McGurk effect. Attention, Perception, & Psychophysics, 82(7), 3544–3557. https://doi.org/10.3758/s13414-020-02042-x
 
 Livingstone, S. R., & Russo, F. A. (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English. *PLOS ONE, 13*(5), Article e0196391. https://doi.org/10.1371/journal.pone.0196391
 
