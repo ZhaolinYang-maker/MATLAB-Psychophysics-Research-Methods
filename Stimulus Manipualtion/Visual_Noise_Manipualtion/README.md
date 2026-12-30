@@ -205,6 +205,8 @@ Stacey, J. E., Howard, C. J., Mitra, S., & Stacey, P. C. (2020). Audio-visual in
 
 Livingstone, S. R., & Russo, F. A. (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English. *PLOS ONE, 13*(5), Article e0196391. https://doi.org/10.1371/journal.pone.0196391
 
+Munhall, K. G., Kroos, C., Jozan, G., & Vatikiotis-Bateson, E. (2004). Spatial frequency requirements for audiovisual speech perception. Perception & Psychophysics, 66(4), 574–583. https://doi.org/10.3758/BF03194902
+
 Yoshihara, M., Yamamoto, H. W., Kawahara, M., & Tanaka, A. (2026). How does optical blur affect audiovisual speech perception and emotion perception? *Attention, Perception, & Psychophysics, 88*(6), Article 157. https://doi.org/10.3758/s13414-026-03302-y
 
 ## DATASET RESOURCES
