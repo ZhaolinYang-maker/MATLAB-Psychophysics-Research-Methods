@@ -1,29 +1,40 @@
 
-%% PSYC484D - Batch Auditory SNR Processing
-% 4 Actors x 2 Sentence x 2 Emotions
+%% Batch Auditory SNR Processing
 % Uses the original mix_together.m
 
 clear; clc;
 
 %% 1. Locate original mixing function
 
-% Registering the folder into search path for later recruitment of .m file within the folder
-addpath('/Users/zhaolinyang/Desktop/PSYC484D/scripts/Degradation_A');
+scriptFolder = fileparts(mfilename('fullpath'));
+% Directory in which the MATLAB script is located
+
+addpath(scriptFolder);
+% NOTICE normally, mix_together.m and batch_mix.m should be located
+% in the same folder when downloaded from the repository.
+% However, if MATLAB fails to locate mix_together.m,
+% please place it in the same folder as batch_mix.m.
 
 
 %% 2. Original auditory stimulus folder
 
-% Folder location including the raw material are stored in rootFolder
-% Then later fullfile can be used to localize and recruit specific files (raw auditory files)
-rootFolder = ...
-    '/Users/zhaolinyang/Desktop/PSYC484D/3A-2S-2E（piloting candidate)/Original_A';
+rootFolder = fullfile(scriptFolder, 'Original_A');
+% Users should create a folder named 'Original_A'
+% containing the original auditory stimuli.
 
 %% 3. Output folder
 
-% output folder where processed auditory files will be stored
-outputFolder = '/Users/zhaolinyang/Desktop/PSYC484D/3A-2S-2E（piloting candidate)/Processed_A';
+outputFolder = fullfile(scriptFolder, 'Processed_A');
+
+if ~isfolder(outputFolder)
+    mkdir(outputFolder);
+end
+% MATLAB automatically creates the output folder
+% if it does not already exist.
 
 %% 4. Choose babble noise ONCE
+% Choose the babble noise file 
+% that you may just synthesize use Multiple_Taer_Babble_Noise_Synthesis.m file
 
 % Select synthesized babble noise file
 [noiseName, noisePath] = uigetfile('*.wav', ...
