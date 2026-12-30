@@ -120,7 +120,120 @@ The synthesized babble noise is automatically exported as a 24-bit WAV file. Sev
 
 The synthesized babble noise can then be used as background noise for subsequent SNR manipulation, which will be introduced in the following sections.
 
-### SIGNAL-NOISE RATIO(SNR) LEVEL MANIPUALTION PROCESSING
-(`mix_together(SNR_PROCESSING).m` & `batch_mix(SNR_Processing).m`)
+### SIGNAL-TO-NOISE RATIO (SNR) LEVEL MANIPULATION
+(`mix_together.m` & `batch_mix.m`)
 
-#### WHY? 
+#### WHY?
+
+After the synthesis of background noise, the next methodological question is how to manipulate the relative strength of background noise in order to make the target auditory message more or less reliable or clear.
+
+Here, the signal-to-noise ratio (SNR) is introduced as an acoustic index quantifying the relative strength of the target auditory signal and background noise.
+
+Considering that differences in perceptual performance may also result from differences in the original intensity of auditory stimuli, the RMS of the target auditory signal is held constant across different SNR conditions. Therefore, SNR manipulation is achieved by manipulating the RMS of background noise rather than that of the target auditory signal.
+
+In diverse domains of psychophysical research, depending on the experimental design, a large number of auditory stimuli may need to be processed across multiple SNR levels. Therefore, here, two corresponding MATLAB files are provided for individual and batch SNR processing, respectively.
+
+#### WHAT?
+
+`mix_together.m` and `batch_mix.m` collectively provide a general-purpose framework for SNR manipulation, ranging from the processing of individual auditory stimuli to the systematic processing of multiple auditory stimuli across different experimental conditions.
+
+**`mix_together.m` — Individual SNR Processing**
+
+- Automatic matching of sampling rates, channels, and durations between the target auditory signal and background noise.
+- Normalization of the target auditory signal to a constant RMS.
+- Manipulation of background noise RMS according to the assigned SNR level.
+- Verification of the achieved SNR and peak amplitude.
+
+**`batch_mix.m` — Batch SNR Processing**
+
+- Automatic recruitment of `mix_together.m` for individual SNR manipulation.
+- Customizable experimental parameters depending on the experimental design.
+- Systematic application of multiple SNR levels to a collection of auditory stimuli.
+- Automatic file naming and export.
+- Script-relative file paths for portability.
+
+**NOTICE — Domain-General Applicability**
+
+Although the current implementation of `batch_mix.m` specifically includes emotion labels, actor IDs, and sentence IDs, these parameters are introduced according to the requirements of my original experimental design rather than being inherent requirements of SNR manipulation.
+
+For other research purposes, such as language comprehension, speech perception, or auditory discrimination, these parameters can be replaced, removed, or extended depending on the corresponding experimental design. The associated processing loops, file naming procedures, and file number calculations should be adjusted accordingly.
+
+Here, the current implementation serves as an example of how a general SNR manipulation function can be incorporated into a specific experimental design. The underlying SNR manipulation procedure itself is independent of these experimental categories.
+
+#### HOW?
+
+Here, the entire SNR manipulation procedure is divided into two parts.
+
+##### (1) Individual SNR Processing (`mix_together.m`)
+
+Before combining the target auditory signal and background noise, several preprocessing procedures are applied:
+
+- Matching sampling rates and audio channels.
+- Matching the duration of background noise to that of the target auditory signal.
+
+Considering that the original RMS of different auditory stimuli may differ, each target auditory signal is first normalized to a constant RMS:
+
+$$
+\hat{x}(t)=\frac{x(t)}{RMS(x)}\times RMS_{\mathrm{target}}
+$$
+
+Here, the target RMS is assigned as 0.01 in the current implementation.
+
+SNR is mathematically defined as:
+
+$$
+SNR_{\mathrm{dB}}=20\log_{10}\left(\frac{RMS_{\mathrm{signal}}}{RMS_{\mathrm{noise}}}\right)
+$$
+
+Therefore, given a constant signal RMS and a desired SNR level, the corresponding noise RMS can be calculated as:
+
+$$
+RMS_{\mathrm{noise,target}}=RMS_{\mathrm{target}}\times10^{-SNR_{\mathrm{dB}}/20}
+$$
+
+The background noise is then normalized accordingly:
+
+$$
+\hat{n}(t)=\frac{n(t)}{RMS(n)}\times RMS_{\mathrm{noise,target}}
+$$
+
+Finally, the two auditory tracks are combined:
+
+$$
+y(t)=\hat{x}(t)+\hat{n}(t)
+$$
+
+Several corresponding acoustic properties, including the achieved SNR, signal RMS, and peak amplitude, are reported for preliminary verification.
+
+If the combined auditory signal approaches clipping, processing is interrupted rather than applying individual amplitude rescaling, in order to maintain consistent target signal RMS across experimental conditions.
+
+##### (2) Batch SNR Processing (`batch_mix.m`)
+
+Depending on the experimental design, different dimensions of auditory stimuli may be involved. Here, a series of nested for-loops is implemented to iterate through all specified combinations of stimulus categories and SNR levels.
+
+**General Processing Procedure:**
+
+- Registration of `mix_together.m` into the MATLAB search path through its containing directory.
+- Location of original auditory stimuli based on the assigned experimental parameters and folder structure.
+- Selection of background noise for subsequent processing.
+- Repeated recruitment of `mix_together.m` for each combination of auditory stimulus and SNR level.
+- Automatic naming and export of processed auditory stimuli.
+
+**Current Implementation — Auditory Emotion Identification**
+
+| Experimental Parameter | Current Assignment |
+|---|---|
+| `actors` | `1:3` |
+| `emotions` | `{'SAD', 'FEAR'}` |
+| `sentences` | `1:2` |
+| `SNRs` | `[0 -5 -10 -15]` dB |
+
+Here, the expected number of processed auditory stimuli is:
+
+$$
+N_{\mathrm{processed}}=N_A\times N_E\times N_S\times N_{\mathrm{SNR}}
+$$
+
+However, this experimental structure is not a necessary component of SNR manipulation itself. Users may modify the corresponding experimental parameters and processing structure according to their own research purposes while retaining the original SNR manipulation function.
+
+Together with `Multiple_Talker_Babble_Noise_Synthesis.m`, these two MATLAB files constitute an integrated and reusable framework for noise-based auditory stimulus manipulation.
