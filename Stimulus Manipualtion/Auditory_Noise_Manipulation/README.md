@@ -119,3 +119,8 @@ The synthesized babble noise is automatically exported as a 24-bit WAV file. Sev
 - Peak amplitude
 
 The synthesized babble noise can then be used as background noise for subsequent SNR manipulation, which will be introduced in the following sections.
+
+### SIGNAL-NOISE RATIO(SNR) LEVEL MANIPUALTION PROCESSING
+(`mix_together(SNR_PROCESSING).m` & `batch_mix(SNR_Processing).m`)
+
+#### WHY? 
