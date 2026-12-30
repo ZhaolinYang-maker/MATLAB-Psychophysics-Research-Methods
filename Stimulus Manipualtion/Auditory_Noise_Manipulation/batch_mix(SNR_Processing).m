@@ -59,7 +59,6 @@ SNRs = [0 -5 -10 -15]; % SNR levels
 sentences = 1:2; % Number of sentences each actor will emotionally express given one emotion
 
 expectedFiles = numel(actors) * numel(emotions) * numel(sentences);
-% It is expected that in total 18 auditory files in total
 
 fprintf('Expected original stimuli: %d\n', expectedFiles);
 fprintf('Expected processed stimuli: %d\n', ...
@@ -73,7 +72,7 @@ for a = actors % for loop for actor 1:4
 
     for e = 1:numel(emotions) 
 
-        for s = 1:numel(sentences)
+        for s = sentences
 
         emotion = emotions{e}; % taking the content of e position in emotion variable and stored as emotion in this time
         % For example, when e = 1, emotion = emotions{1} = "SAD"
@@ -109,8 +108,8 @@ for a = actors % for loop for actor 1:4
 
             count = count + 1;
 
-            fprintf('[%d/64] Completed: %s\n', ...
-                count, outputName)
+            fprintf('[%d/%d] Completed: %s\n', ...
+                     count, expectedFiles * numel(SNRs), outputName);
         end
         end
     end
