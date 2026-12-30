@@ -250,3 +250,7 @@ K, A., Prasad, S., & Chakrabarty, M. (2023). Trait anxiety modulates the detecti
 Panayotov, V., Chen, G., Povey, D., & Khudanpur, S. (2015). LibriSpeech: An ASR corpus based on public domain audio books. In 2015 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 5206–5210). IEEE. https://doi.org/10.1109/ICASSP.2015.7178964
 
 Shojaei, E., Ashayeri, H., Jafari, Z., Zarrin Dast, M. R., & Kamali, K. (2016). Effect of signal to noise ratio on the speech perception ability of older adults. Medical Journal of the Islamic Republic of Iran, 30, Article 342. https://pmc.ncbi.nlm.nih.gov/articles/PMC4898833/
+
+## DATASET RESOURCES
+
+- [LibriSpeech ASR Corpus — OpenSLR](https://www.openslr.org/12/)
