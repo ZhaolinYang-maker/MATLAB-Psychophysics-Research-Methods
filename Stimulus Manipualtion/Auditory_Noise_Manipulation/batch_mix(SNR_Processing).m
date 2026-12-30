@@ -52,23 +52,42 @@ noise_file = fullfile(noisePath, noiseName);
 % Total auditory files needed for processing
 actors = 1:3; % Total number of actor
 
-emotions = {'SAD', 'FEAR'}; % Total number of emotion each actor will express
+emotions = {'SAD', 'FEAR'}; % Emotion categories
+% NOTICE: Emotion labels are included here because the original
+% auditory stimuli were designed for emotion recognition research.
+%
+% For other research purposes, such as language comprehension,
+% emotion labels may be replaced with other stimulus categories
+% (e.g., words expressed by the actors).
+%
+% Alternatively, this parameter and its corresponding for-loop
+% may be removed if no such categorical distinction is required.
+% In this case, the corresponding file naming and file number
+% calculation should also be adjusted.
 
 SNRs = [0 -5 -10 -15]; % SNR levels 
 
 sentences = 1:2; % Number of sentences each actor will emotionally express given one emotion
+% Number or IDs of sentences expressed by each actor
+% under each emotion condition.
+%
+% For other research purposes, this parameter may be removed
+% if multiple sentences are not involved in the experimental design.
+% The corresponding for-loop, file naming, and file number
+% calculation should be adjusted accordingly.
 
 expectedFiles = numel(actors) * numel(emotions) * numel(sentences);
 
 fprintf('Expected original stimuli: %d\n', expectedFiles);
 fprintf('Expected processed stimuli: %d\n', ...
-    expectedFiles * numel(SNRs)); % It is expected that in total 64 processed files will be generated 
+    expectedFiles * numel(SNRs)); 
 
 %% 6. Process auditory stimuli
 
 count = 0;
 
-for a = actors % for loop for actor 1:4 
+for a = actors 
+% Iterate through the specified actors
 
     for e = 1:numel(emotions) 
 
