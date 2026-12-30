@@ -25,8 +25,16 @@ Background noise in the form of white or pink noise has been widely used to indu
 Therefore, here, with ecological validity in mind, `Multiple_Talker_Babble_Noise_Synthesis.m` provides a way to synthesize multi-talker babble noise, intending to mimic background noise commonly encountered in, for example, cocktail parties or other crowded social environments.
 
 #### WHAT?
-`Multiple_Talker_Babble_Noise_Synthesis.m` allows for synethesis n-multiple babble talker noise. Here, n means the number of talker. WIth the codes, you can assign the number of talker. And with the codes, the duration of raw auditory files will have duration matching automatically.
+`Multiple_Talker_Babble_Noise_Synthesis.m` allows for the synthesis of n-talker babble noise, where n represents the number of talkers incorporated into the synthesized background noise.
 
-NOTICE: You may have to create one folder including raw auditory tracks and the number of auditory tracks should be the same as the n-talker babble noise you want to synethesize. Here, in the current implementation, six independent speech recordings (four male and four female talkers) were selected from the publicly available LibriSpeech corpus (Panayotov et al., 2015; https://www.openslr.org/12) as the original auditory tracks for multi-talker babble noise synthesis. (3 males and 3 females)
+**Key functionalities:**
 
-The path are all relative path so the MATLAB code itself can be directly used.
+- **Customizable number of talkers:** Users can specify the number of talkers according to their experimental requirements.
+- **Automatic duration matching:** Raw auditory tracks of different durations are automatically matched in duration before synthesis.
+- **Relative file paths:** All file paths are relative, allowing the MATLAB script to be reused without manually modifying absolute file paths, provided that the required folder structure is maintained.
+
+**NOTICE:**
+
+Users are required to create a folder containing the raw auditory tracks. The number of auditory tracks should correspond to the number of talkers (n) intended for babble noise synthesis.
+
+In the current implementation, eight independent speech recordings (four male and four female talkers) were selected from the publicly available LibriSpeech corpus (Panayotov et al., 201; https://www.openslr.org/12) as the original auditory tracks for multi-talker babble noise synthesis. However, users may select alternative auditory tracks according to their specific experimental requirements.
