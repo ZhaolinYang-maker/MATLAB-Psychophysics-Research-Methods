@@ -1,75 +1,159 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                                           %
-%  PSYC484 Piloting for Emotion Refinement  %                                          %
-%                                           %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                 %
+%   Auditory_Emotion_Recognition_SNR_Paradigm.m   %                                          
+%                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 clear;
 clc;
 
-%% GENERAL PILOTING AND STIMULUS REFINEMENT STRATEGY
+%% OVERALL GUIDANCE
+% 
+% OVERALL DESCRIPTION OF THE EXPERIMENTAL PARADIGM
 %
-% The piloting procedure follows an iterative round-based approach
-% to stimulus evaluation and refinement.
+% This MATLAB script provides an experimental paradigm for examining
+% and evaluating changes in individual perceptual performance on
+% auditory emotional information across different levels of
+% signal-to-noise ratio (SNR).
 %
-% Within each round, all participants are tested using the same
-% set of actors, emotions, stimuli and experimental parameters.
+% Here, auditory reliability is experimentally manipulated through
+% different SNR levels, and participants are required to identify
+% the emotion expressed by the speaker following the presentation
+% of each auditory stimulus.
+
+
+% WHAT CAN THIS CODE SCRIPT DO?
+% 
+% The nice thing of this script is that, it can serve to two different purposes
+% 
+% (1); investigating how relationship between degraded auditory reliability 
+%      and individual auditory emotion perception performance
+% (2); As a paradigm for piloting for manipulation check and corresponding
+%      stimulus selection and refinement
+
+
+% GENERAL EXPERIMENTAL APPLICABILITY
 %
-% After data collection, across-participant comparisons are
-% conducted within the corresponding round to examine the
-% consistency of recognition accuracy, perceptual sensitivity
-% (d') and response criterion (C) across actors, emotions
-% and SNR levels.
+% Depending on the specific research questions and experimental design,
+% several experimental parameters can be assigned by users, including:
 %
-% If certain actors or emotion combinations are identified as
-% unsuitable for the purpose of the experiment, corresponding
-% stimuli may be replaced or modified before the next round.
+% (1) The number of actors.
+% (2) The number of sentences expressed by each actor.
+% (3) The two emotional categories involved in the experiment. (The
+%     message information/content users may be interested to test)
+% (4) The number and values of SNR levels.
+% (5) The number of repetitions for each experimental condition, if any.
+% (6) The number of trials assigned to each experimental block.
 %
-% Actor numbers serve only as indices rather than permanent
-% actor identities. Therefore, an unsuitable actor can be
-% replaced by another candidate actor while maintaining the
-% original actor number and stimulus naming convention.
+% NOTICE: Although auditory emotion recognition is specifically implemented
+% here, the underlying experimental logic may also be adapted to
+% other binary auditory identification tasks, such as speech
+% perception, phoneme identification, or language identification.
 %
-% Before initiating a new round, all results from the previous
-% round should be moved to a separate round-specific folder.
+% For such research purposes, the corresponding stimulus categories,
+% experimental instructions, response labels, and file naming
+% procedures should be adjusted accordingly.
+
+
+% EXPERIMENTAL PROCEDURE
 %
-% Each round-specific folder should contain:
+% The current implementation adopts a 2AFC aradigm, 
+% in which participants are required to discriminate
+% between two predefined emotional categories.
 %
-% 1. Experimental parameters and stimulus materials.
-% 2. Original actor identities and corresponding actor indices.
-% 3. Individual participant results.
-% 4. Across-participant comparisons.
-% 5. A research log documenting observations, identified problems,
-%    refinement decisions and their corresponding rationale.
-% 6. The corresponding versions of the experimental scripts.
+% Auditory stimuli from different actors, sentences, emotions, and
+% SNR conditions are randomized, with Emotion x SNR conditions
+% evenly distributed across experimental blocks.
 %
-% Results from different rounds should not be directly pooled
-% when different stimulus sets or experimental parameters are used.
+% Each experimental trial consists of:
 %
-% After archiving the previous round, modified stimuli can be
-% processed again through batch.m, and a new round of piloting
-% can be initiated using the same experimental pipeline.
+% (1) Presentation of a fixation cross.
+% (2) Presentation of an auditory stimulus while maintaining fixation.
+% (3) Presentation of two corresponding response alternatives.
+% (4) Collection and evaluation of the participant's response.
 %
-% This approach separates experimental execution from research
-% decision-making, allowing the same MATLAB scripts to be reused
-% throughout the iterative stimulus refinement process while
-% maintaining research transparency and reproducibility.
+% Participants are allowed to take a short break between blocks
+% to reduce potential fatigue throughout the experimental session.
+
+
+% ANALYTICAL FRAMEWORK
 %
-% Round-specific documentation and research decisions are managed
-% externally rather than implemented within the experimental code.
+% Considering that changes in recognition accuracy may result from
+% changes in perceptual sensitivity, response bias, or both,
+% recognition accuracy alone may not provide a complete explanation
+% of individual perceptual performance. The paradigm therefore provides a
+% way to dissociate response bias and actual perceptual sensitivity 
+% on information perception performance 
+% across degradation level of auditory information
+%
+% Therefore, here, two complementary analytical approaches are
+% incorporated into the experimental paradigm:
+%
+% (1) Psychometric Curve Fitting
+%
+%     Examination of the relationship between SNR and emotion-specific
+%     recognition accuracy through binomial logistic regression.
+%
+% (2) Signal Detection Theory (SDT)
+%
+%     Examination of changes in perceptual sensitivity (d') and
+%     response criterion (C) across different SNR levels.
+%
+% Here, recognition accuracy provides a descriptive measure of
+% perceptual performance, while SDT allows further examination of
+% whether corresponding changes are associated with changes in
+% perceptual sensitivity, response criterion, or both.
+%
+% The analytical procedures are conducted at the individual-participant
+% and actor-specific levels, allowing users to examine potential
+% differences across participants, actors, and SNR conditions.
+
+
+% AUTOMATIC DATA ORGANIZATION AND OUTPUT
+%
+% Based on the unique participant ID, MATLAB automatically creates
+% corresponding folders for the storage of:
+%
+% (1) Raw trial-level experimental data.
+% (2) Block-specific and actor-specific behavioral results.
+% (3) SDT-related estimates.
+% (4) Emotion-specific fitted psychometric curves.
+% (5) Visualization of sensitivity and criterion across SNR levels.
+%
+% Such organization is intended to facilitate subsequent
+% across-participant comparisons, statistical analyses, and
+% potential experimental refinement.
+
+
+% REQUIREMENTS AND METHODOLOGICAL CONSIDERATIONS
+%
+% (1) MATLAB.
+% (2) Statistics and Machine Learning Toolbox. 
+% (for psychometric curve fitting)
+% (3) Palamedes Toolbox for SDT-related estimation. 
+% (for SDT-related measures estimate)
+% (4) Preprocessed auditory stimuli stored in 'Processed_A folder
+% (see Auditory_Noise_Manipulation.m file within folder "Stimulus Manipulation")
+%
+% The current implementation supports one pair of stimulus categories
+% per experimental session.
+%
+% Experimental parameters should be assigned so that all Emotion x SNR
+% conditions can be evenly distributed across experimental blocks.
+%
+% Depending on the research purpose, a sufficient number of trials
+% should be assigned to obtain reasonably stable SDT estimates and
+% psychometric curve fits.
+%
+% The current implementation serves as an example of how a general
+% psychophysical experimental framework can be incorporated into
+% a specific experimental design and further adapted depending on
+% users' own research purposes.
 
 %% STEP1 PARAMETERS INITIALIZATION
-% Considering potential participant fatigue and experimental feasibility,
-% we initially limit the experiment to one session with one emotion pair.
-%
-% However, the number of actors and sentences used to express each
-% emotion can be adjusted depending on the piloting results.
-%
-% Initial design: 4 Actors * 2 Sentences * 2 Emotions
 
 actors = 3; 
-% Actors are not restricted to specific blocks.
-% The number of blocks is determined by the total number of trials.
+% # of actors can be assigned as designed purpose 
 
 sentences = 2;
 
@@ -87,8 +171,8 @@ emotions_labels = {'SAD','FEAR'}; % Emotion pair
 emotions = numel(emotions_labels); 
 
 numTrials_perParticipant_perBlock = 16;
-% Each participant is expected to experience 32 trials per block.
-% Trials from all actors are randomized together before block division.
+% Depending on the total trials and number of block users want to have
+% The number of trials per block can be freely modified
 
 numTrials_perParticipants_totalBlock = actors * sentences * emotions * repetitions * SNRs;
 % Total trials one participant will experience in the whole piloting
@@ -112,11 +196,14 @@ end
 ExperimentFolder = fileparts(mfilename('fullpath'));
 % Firstly extract the full path of the current piloting .m file, 
 % then extract the path of the folder where the file is located.
+% Relative Path
 
 RootOutputFolder = fullfile(ExperimentFolder, 'results');
 ParticipantResultsFolder = fullfile(RootOutputFolder, participant_ID);
 
 if isfolder(ParticipantResultsFolder) == 1 % If the specific folder has existed...
+    % that is, if the participant infroamtion has been collected
+    
     error('Participant ID has already existed') 
 
 else 
@@ -175,6 +262,9 @@ end
 stimulusFolder = fullfile(ExperimentFolder, 'Processed_A');
 % Registering raw auditory stimulus with SNR degradation as raw stimulus
 % We register the folder including all SNR-processed auditory stimulus
+% However,ensure that there is such folder naming "Processed_A"
+% See 'batch_mix.m' within the folder naming 'Auditory_Noise_Manipulation",
+% it can generate such folder with processed auditory materials
 
 if isfolder(stimulusFolder) == 0
     error('Raw Stimulus Folder Does Not Exist')
@@ -182,6 +272,7 @@ if isfolder(stimulusFolder) == 0
 end
 
 % Preallocation
+% Preallocation for later collection of registered auditory files
 numStimulus = actors * sentences * emotions * SNRs;
 
 Actor = zeros(numStimulus, 1);
@@ -241,8 +332,8 @@ stimulusTable = table(Actor, Sentence, Emotion, SNR, StimulusPath);
 
 % Parameter Preparation
 backgroundColor = [0 0 0]; % Black screen background
-fixationColor = [1 1 1]; % White fixation
-fixationDuration = 0.5;
+fixationColor = [1 1 1]; % White fixation cross
+fixationDuration = 0.5; % The duration the fixation cross will persist 
 
 ExperimentWindowScreen = figure(1);
 clf(ExperimentWindowScreen);
@@ -362,6 +453,7 @@ for b = 1:numBlocks
 
 end
 
+% Reorganization of trials to be random
 TotalTrialTableRandomized = ...
     totaltrialTableUnrandomized(RandomizedIndices, :);
 
