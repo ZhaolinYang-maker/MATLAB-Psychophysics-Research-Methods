@@ -1,6 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % PSYC484 Visual Piloting for Emotion Refinement
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 % Adapted from the actual desktop-project AO_PILOTING.m (2026-12-26).
 % See source/AO_PILOTING_actual_source.m in the delivery folder.
 % MATLAB figure/VideoReader PILOT: nominal native-FPS playback, not
